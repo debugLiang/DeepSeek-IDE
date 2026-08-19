@@ -1,0 +1,28 @@
+{
+  "name": "dsh-profile-web",
+  "private": true,
+  "dependencies": {
+    "@deepseek-ai/dsh-plugin-console": "github:Noob-stupid/dsh-plugin-hub",
+    "@omdsh-dev/dsh-drag-and-drop": "github:omdsh-dev/dsh-drag-and-drop",
+    "@opendsh/dsh-plugin-setting-mcp": "^0.1.1",
+    "dsh-better-sidebar": "^0.13.0",
+    "dsh-plugin-terminal": "^0.1.13",
+    "dsh-theme": "github:oil-oil/dsh-theme",
+    "dsh-workbench": "github:debugLiang/dsh-workbench"
+  },
+  "dsh": {
+    "profile": {
+      "bundles": [
+        "@deepseek-ai/dsh-base",
+        "@deepseek-ai/dsh-web-app",
+        "dsh-theme",
+        "dsh-workbench",
+        "@deepseek-ai/dsh-plugin-console",
+        "dsh-better-sidebar",
+        "@omdsh-dev/dsh-drag-and-drop",
+        "dsh-plugin-terminal",
+        "@opendsh/dsh-plugin-setting-mcp"
+      ]
+    }
+  }
+}

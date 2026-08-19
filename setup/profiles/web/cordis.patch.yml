@@ -1,0 +1,12 @@
+# Your patch layer for this dsh profile, applied after every bundle layer:
+# a top-level YAML array of loader patch entries (id-targeted config
+# overrides, disables, and insert lists; `!!js` expressions allowed).
+#
+# dsh-workbench is composed by its own bundle patch (dsh.profile.bundles).
+#
+# NOTE: host-side HMR stays disabled on purpose. Re-enabling the `hmr` row was
+# tested end-to-end in this version: the watcher does not pick up changes to
+# installed ESM plugin files (module cache is not re-evaluated), so host plugin
+# edits still require a dsh restart. Client bundles hot-reload fine without it
+# (client-hmr poller + SSE); host plugin changes need a dsh restart.
+[]
