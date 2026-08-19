@@ -1,0 +1,48 @@
+{
+  "name": "dsh-desktop-shell",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Zero-intrusion Electron shell: embeds the existing dsh web profile in a dark IDE-styled desktop window, with host-plugin hot update via auto-restart.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "dist": "electron-builder --win",
+    "dist:dir": "electron-builder --dir"
+  },
+  "build": {
+    "appId": "com.debugliang.deepseekide",
+    "productName": "DeepSeek IDE",
+    "artifactName": "DeepSeek-IDE-${version}-${arch}.${ext}",
+    "files": [
+      "main.js",
+      "launcher.js",
+      "watcher.js",
+      "preload.js",
+      "status.html",
+      "assets/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ],
+      "icon": "assets/icons/deepseek-256.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "DeepSeek IDE"
+    }
+  },
+  "devDependencies": {
+    "electron": "^43.0.0",
+    "electron-builder": "^26.0.12"
+  }
+}
