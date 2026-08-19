@@ -12,6 +12,15 @@
 - **托盘常驻**：显示/隐藏、在浏览器打开、桌面图标切换、重启服务、退出（退出才停服务）
 - **零影响**：web profile 零改动，数据（`$DSH_HOME` / `workbench.db`）与浏览器版共享
 
+## 下载安装（新电脑/分发）
+
+从 [GitHub Releases](https://github.com/debugLiang/DeepSeek-IDE/releases/latest) 直接下载：
+
+- `DeepSeek-IDE-0.1.0-setup-x64.exe` — 安装版（推荐，桌面快捷方式）
+- `DeepSeek-IDE-0.1.0-portable-x64.exe` — 便携版（免安装）
+
+> 桌面端 exe 不捆绑 dsh，新机器仍需装 Node + dsh + web profile 插件，见下方「新电脑安装指南」。
+
 ## 快速开始（本机开发）
 
 ```sh
