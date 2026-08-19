@@ -8,7 +8,7 @@
  * 桌面化：无边框窗口（frame:false）+ macOS 风格自定义标题栏（preload 注入），
  * 托盘可切换 5 套桌面图标。
  */
-import { app, BrowserWindow, Tray, Menu, shell, nativeImage, ipcMain, nativeTheme } from 'electron'
+import { app, BrowserWindow, Tray, Menu, shell, nativeImage, nativeTheme } from 'electron'
 import { homedir } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -51,33 +51,23 @@ function applyIcon(name) {
 }
 
 function createWindow() {
-  const frameless = process.env.DSH_SHELL_FRAME !== '1'
   win = new BrowserWindow({
     width: 1280,
     height: 820,
     minWidth: 900,
     minHeight: 600,
     show: false,
-    title: 'DeepSeek IDE',
-    frame: frameless,
-    roundedCorners: true,
+    title: '',
     autoHideMenuBar: true,
     icon: iconPath('deepseek', 256),
-    ...(frameless
-      ? {
-          titleBarStyle: 'hidden',
-          titleBarOverlay: { color: '#1c1c1e', symbolColor: '#c8c8c8', height: 40 },
-        }
-      : {}),
     webPreferences: {
       sandbox: true,
       contextIsolation: true,
       nodeIntegration: false,
-      preload: path.join(__dirname, 'preload.js'),
       spellcheck: false,
     },
   })
-  win.setTitle('DeepSeek IDE')
+  win.setTitle('')
   win.once('ready-to-show', () => win.show())
 
   // 外链一律交给系统浏览器；限制只能停留在本机 dsh 页面
@@ -143,19 +133,6 @@ function rebuildTrayMenu() {
   )
 }
 
-/** 窗口控制 IPC（来自 preload 标题栏）。 */
-function wireIpc() {
-  ipcMain.on('win:close', () => {
-    app.isQuitting = true
-    win.close()
-  })
-  ipcMain.on('win:minimize', () => win.minimize())
-  ipcMain.on('win:maximize-toggle', () => {
-    if (win.isMaximized()) win.unmaximize()
-    else win.maximize()
-  })
-}
-
 /** 启动/重启 dsh 服务并加载窗口。 */
 async function bootServer(restart = false) {
   if (booting) return
@@ -188,10 +165,10 @@ async function bootServer(restart = false) {
 }
 
 app.whenReady().then(() => {
-  // 深色主题：强制 prefers-color-scheme: dark，DSH 页面（system 偏好时）跟随深色
+  // 深色主题：强制 prefers-color-scheme: dark，DSH 页面（system 偏好时）跟随深色；
+  // Windows 窗口标题栏同样跟随深色（immersive dark mode）
   nativeTheme.themeSource = 'dark'
 
-  wireIpc()
   createWindow()
   createTray()
 
