@@ -14,7 +14,6 @@
   "build": {
     "appId": "com.debugliang.deepseekide",
     "productName": "DeepSeek IDE",
-    "artifactName": "DeepSeek-IDE-${version}-${arch}.${ext}",
     "files": [
       "main.js",
       "launcher.js",
@@ -38,7 +37,11 @@
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
-      "shortcutName": "DeepSeek IDE"
+      "shortcutName": "DeepSeek IDE",
+      "artifactName": "DeepSeek-IDE-${version}-setup-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "DeepSeek-IDE-${version}-portable-${arch}.${ext}"
     }
   },
   "devDependencies": {

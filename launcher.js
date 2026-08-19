@@ -44,9 +44,11 @@ export function spawnServer({ port, onLog = () => {} }) {
 
   const start = (invoke) => {
     // shell 模式（.cmd shim）走 cmd /d /s /c + 固定命令串，避免 Node 24 的
-    // "args with shell:true" 弃用警告；命令串来自内部常量，无注入面。
+    // "args with shell:true" 弃用警告。裸命令名（PATH 解析）不加引号——
+    // /s 会剥离首尾引号，`"dsh"` 会变成 `dsh"` 而找不到；仅路径含空格时加引号。
     if (invoke.shell) {
-      const cmdLine = `"${invoke.cmd}" ${invoke.args.join(' ')}`
+      const quoted = invoke.cmd.includes(' ') ? `"${invoke.cmd}"` : invoke.cmd
+      const cmdLine = `${quoted} ${invoke.args.join(' ')}`
       const c = spawn('cmd.exe', ['/d', '/s', '/c', cmdLine], {
         stdio: ['ignore', 'pipe', 'pipe'],
         windowsHide: true,
